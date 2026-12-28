@@ -62,5 +62,3 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/mediatek
 
-# Inherit AERA product configuration
-$(call inherit-product, $(LOCAL_PATH)/aera_nashc.mk)
