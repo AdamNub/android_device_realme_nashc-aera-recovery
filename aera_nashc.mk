@@ -1,38 +1,36 @@
 #
-# Copyright (C) 2026 AERA Recovery Project contributors
+# AERA Recovery product for Realme 8 (RMX3085 / RMX3085L1 / nashc)
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# AERA Recovery configuration for Realme 8 (RMX3085 / RMX3085L1 / nashc)
-#
 
-AERA_MAINTAINER := AdamNub
+LOCAL_PATH := device/realme/nashc
 
-# Display: 1080 x 2400 OLED
-# Cutout from FrameworksResOverlayNashc: M -540,0 L -540,115 L -390,115 L -390,0 Z
-# (top-left punch-hole spanning x=0..150px, y=0..115px)
-AERA_SCREEN_H := 2400
-AERA_STATUS_H := 115
-AERA_HIDE_NOTCH := 1
-AERA_STATUS_INDENT_LEFT := 160
-AERA_STATUS_INDENT_RIGHT := 48
-AERA_OPTIONS_LIST_NUM := 6
-AERA_USE_GREEN_LED := 0
+# Base Android and AERA recovery product configuration
+$(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
+$(call inherit-product, vendor/twrp/config/common.mk)
 
-# Partition & filesystem tools (non-A/B dynamic partitions)
-AERA_ENABLE_ALL_PARTITION_TOOLS := 1
-AERA_ENABLE_LPTOOLS := 1
-AERA_WORKAROUND_BACKUP_BUG := 1
-AERA_FORCE_DATA_FORMAT_F2FS := 1
-AERA_UNBIND_SDCARD_F2FS := 1
-AERA_WIPE_METADATA_AFTER_DATAFORMAT := 1
-AERA_BIND_MOUNT_SDCARD_ON_FORMAT := 1
-AERA_UNMOUNT_SDCARDS_BEFORE_REBOOT := 1
-AERA_DYNAMIC_FULL_SIZE := 10200547328
-AERA_DISPLAY_FORMAT_FILESYSTEMS_DEBUG_INFO := 1
-AERA_NO_RELOAD_AFTER_DECRYPTION := 1
-AERA_NO_TREBLE_COMPATIBILITY_CHECK := 1
-AERA_ENABLE_FRP_WIPE := 1
-AERA_USE_LZ4_COMPRESSION := 1
+# Device-specific configuration (includes AERA feature settings)
+$(call inherit-product, $(LOCAL_PATH)/device.mk)
 
-# Networking (built-in MTK WMT Wi-Fi driver via CONFIG_WLAN_DRV_BUILD_IN=y)
-AERA_ENABLE_WLAN := 1
+PRODUCT_DEVICE := nashc
+PRODUCT_NAME := aera_nashc
+PRODUCT_BRAND := Realme
+PRODUCT_MODEL := RMX3085
+PRODUCT_MANUFACTURER := realme
+PRODUCT_RELEASE_NAME := nashc
+PRODUCT_GMS_CLIENTID_BASE := android-realme
+
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+PRODUCT_ENABLE_UFFD_GC := false
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildFingerprint=realme/RMX3085/RMX3085L1:13/SP1A.210812.016/R.1913398-178f6:user/release-keys \
+    DeviceName=RMX3085L1 \
+    DeviceProduct=RMX3085 \
+    SystemDevice=RMX3085L1 \
+    SystemName=RMX3085
+
+AERA_STATUS_ICONS_ALIGN := center
